@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-tema="terang">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="atas">
+
+  <!-- HEADER -->
+  <header id="sampul" class="sampul" data-fase="malam">
+    <hgroup class="salam">
+      <p id="sapaan" class="sapaan">Hello</p>
+      <button id="tombolNama" class="tombol-teks" type="button">Add your name</button>
+      <form id="formNama" class="form-nama" autocomplete="off" hidden>
+        <input id="inputNama" type="text" placeholder="Your name" maxlength="20" aria-label="Your name">
+        <button class="tombol utama" type="submit">Save</button>
+      </form>
+    </hgroup>
+    <p class="jam"><span id="jam" class="angka">00:00</span><span id="detik" class="detik angka">00</span></p>
+    <p id="tanggal" class="tanggal"></p>
+
+    <!-- SUN / MOON -->
+    <svg id="langit" class="langit" viewBox="0 0 200 200" role="img" aria-label="Sun or moon showing the time of day">
+      <defs>
+        <radialGradient id="gSinar"><stop offset="0" stop-color="#FFB347" stop-opacity=".55"/><stop offset="1" stop-color="#FF873F" stop-opacity="0"/></radialGradient>
+        <linearGradient id="gMatahari" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB347"/><stop offset=".55" stop-color="#FF873F"/><stop offset="1" stop-color="#E26743"/></linearGradient>
+        <linearGradient id="gBulan" x1="0" y1="0" x2="1" y2="1"><stop class="bulan-a" offset="0"/><stop class="bulan-b" offset="1"/></linearGradient>
+        <mask id="potongBulan"><rect width="200" height="200" fill="#fff"/><circle cx="138" cy="78" r="56" fill="#000"/></mask>
+      </defs>
+      <g class="matahari">
+        <circle cx="100" cy="100" r="98" fill="url(#gSinar)"/>
+        <g stroke="#FFB347" stroke-width="7" stroke-linecap="round">
+          <line x1="100" y1="16" x2="100" y2="34"/>
+          <line x1="100" y1="16" x2="100" y2="34" transform="rotate(45 100 100)"/>
+          <line x1="100" y1="16" x2="100" y2="34" transform="rotate(90 100 100)"/>
+          <line x1="100" y1="16" x2="100" y2="34" transform="rotate(135 100 100)"/>
+          <line x1="100" y1="16" x2="100" y2="34" transform="rotate(180 100 100)"/>
+          <line x1="100" y1="16" x2="100" y2="34" transform="rotate(225 100 100)"/>
+          <line x1="100" y1="16" x2="100" y2="34" transform="rotate(270 100 100)"/>
+          <line x1="100" y1="16" x2="100" y2="34" transform="rotate(315 100 100)"/>
+        </g>
+        <circle cx="100" cy="100" r="42" fill="url(#gMatahari)"/>
+      </g>
+      <g class="bulan">
+        <circle cx="100" cy="100" r="98" class="halo-bulan"/>
+        <circle cx="96" cy="104" r="66" fill="url(#gBulan)" mask="url(#potongBulan)"/>
+        <g class="bintang"><circle cx="150" cy="40" r="3.5"/><circle cx="176" cy="84" r="2.5"/><circle cx="132" cy="22" r="2"/><circle cx="168" cy="132" r="3"/></g>
+      </g>
+    </svg>
+  </header>
+
+  <!-- TOP NAVIGATION -->
+  <nav class="navatas" aria-label="Main navigation">
+    <a class="beranda" href="#atas">Home</a>
+    <ul class="daftar-nav">
+      <li><a href="#tugas">Daftar tugas</a></li>
+      <li><a href="#timer">Focus timer</a></li>
+      <li><a href="#tautan">Quick links</a></li>
+    </ul>
+    <button id="tombolTema" class="tombol-tema" type="button" aria-label="Switch to dark mode">
+      <span class="ikon-tema" aria-hidden="true"></span>
+      <span id="labelTema">Dark</span>
+    </button>
+  </nav>
+
+  <main class="tata-letak">
+
+    <!-- MAIN CONTENT -->
+    <article id="tugas" class="panel tugas">
+      <header class="kepala-panel">
+        <h2>Daftar tugas</h2>
+        <span id="jumlahTugas" class="lencana"><span class="angka">0</span> tugas</span>
+      </header>
+      <form id="formTugas" class="baris-tambah" autocomplete="off">
+        <input id="inputTugas" type="text" placeholder="Apa yang perlu dikerjakan hari ini?" maxlength="120" aria-label="Tugas baru" required>
+        <button class="tombol utama" type="submit">Tambah tugas</button>
+      </form>
+      <p class="baris-urut">
+        <label for="pilihUrutan">Urutkan</label>
+        <select id="pilihUrutan">
+          <option value="baru">Terbaru</option>
+          <option value="lama">Terlama</option>
+          <option value="abjad">A ke Z</option>
+          <option value="belum">Belum selesai</option>
+        </select>
+      </p>
+      <ul id="daftarTugas" class="daftar-tugas"></ul>
+      <p id="tugasKosong" class="kosong" hidden>Belum ada tugas. Tulis tugas pertamamu di kolom di atas.</p>
+    </article>
+
+    <!-- SIDEBAR -->
+    <aside class="samping" aria-label="Timer and quick links">
+      <section id="timer" class="panel timer">
+        <h2>Focus timer</h2>
+        <p class="baris-durasi">
+          <label for="inputDurasi">Duration (minutes)</label>
+          <input id="inputDurasi" type="number" min="1" max="180" step="1" value="20" aria-label="Duration in minutes">
+        </p>
+        <figure class="kotak-cincin">
+          <svg class="cincin" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <linearGradient id="gCincin" x1="0" y1="0" x2="1" y2="1">
+                <stop class="cincin-a" offset="0"/><stop class="cincin-b" offset=".55"/><stop class="cincin-c" offset="1"/>
+              </linearGradient>
+            </defs>
+            <circle class="cincin-jalur" cx="60" cy="60" r="54"/>
+            <circle id="batangCincin" class="cincin-batang" cx="60" cy="60" r="54"/>
+          </svg>
+          <figcaption class="teks-cincin">
+            <span id="tampilanWaktu" class="tampilan-waktu angka">25:00</span>
+            <span id="statusWaktu" class="status-waktu">Ready to focus</span>
+          </figcaption>
+        </figure>
+        <p class="baris-tombol">
+          <button id="tombolMulai" class="tombol utama" type="button">Start</button>
+          <button id="tombolJeda" class="tombol" type="button" disabled>Pause</button>
+          <button id="tombolUlang" class="tombol" type="button">Reset</button>
+        </p>
+      </section>
+
+      <section id="tautan" class="panel tautan">
+        <h2>Quick links</h2>
+        <ul id="daftarTautan" class="daftar-tautan"></ul>
+        <form id="formTautan" class="form-tautan" autocomplete="off">
+          <input id="namaTautan" type="text" placeholder="Name" maxlength="20" aria-label="Link name" required>
+          <input id="urlTautan" type="text" placeholder="example.com" aria-label="Link address" required>
+          <button class="tombol utama" type="submit">Save link</button>
+        </form>
+      </section>
+    </aside>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="kaki">
+    <nav aria-label="Footer navigation">
+      <a class="kembali" href="#atas">Back to top</a>
+    </nav>
+    <blockquote class="motivasi">
+      <p>Small steps, taken every day, build the life you want.</p>
+    </blockquote>
+  </footer>
+
+  <script src="node.js"></script>
+</body>
+</html>
