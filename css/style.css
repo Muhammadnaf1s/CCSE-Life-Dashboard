@@ -3,9 +3,9 @@
    Dark mode  : Midnight Navy, Violet, Magenta and Sunset Orange. */
 
 /* ---------- Fonts ---------- */
-@font-face { font-family: "Kids Magazine"; src: url("asset/Kids Magazine.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Montserrat"; font-style: italic; font-weight: 100 900; src: url("asset/montserrat.italic.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Montserrat ExtraBold"; font-style: normal; font-weight: 800; src: url("asset/montserrat.extrabold.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Kids Magazine"; src: url("../asset/Kids Magazine.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Montserrat Italic"; font-style: italic; font-weight: 100 900; src: url("../asset/montserrat.italic.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Montserrat ExtraBold"; font-style: normal; font-weight: 800; src: url("../asset/montserrat.extrabold.ttf") format("truetype"); font-display: swap; }
 
 /* ---------- Tokens: light mode (white, gold, yellow) ---------- */
 :root {
@@ -38,7 +38,7 @@
   --sinar: #E65100;
   --mat-a: #FF9800; --mat-b: #F4511E; --mat-c: #BF360C;
   --f-angka: "Kids Magazine", "Montserrat", system-ui, sans-serif;
-  --f-teks: "Montserrat", "Segoe UI", system-ui, sans-serif;
+  --f-teks: "Montserrat Italic", "Segoe UI", system-ui, sans-serif;
   --f-tombol: "Montserrat ExtraBold", "Montserrat", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
 }
