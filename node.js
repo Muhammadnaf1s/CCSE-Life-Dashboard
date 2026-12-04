@@ -85,34 +85,18 @@
   inputNama.addEventListener('keydown', (e) => { if (e.key === 'Escape') tampilkanTombolNama(); });
   tampilkanTombolNama();
 
-  /* ---------- Focus timer (duration can be changed) ---------- */
+  /* ---------- Focus timer (fixed 25 minutes) ---------- */
+  const DURASI = 25 * 60;
   const KELILING = 2 * Math.PI * 54;
-  const inputDurasi = $('#inputDurasi');
-  let durasi = simpan.ambil('dasbor.durasi', 20) * 60;
-  let sisa = durasi;
+  let sisa = DURASI;
   let selesaiPada = 0;
   let pewaktu = null;
   const tombolMulai = $('#tombolMulai'), tombolJeda = $('#tombolJeda'), tombolUlang = $('#tombolUlang');
 
-  function aturDurasi(menit) {
-    const menitBaru = Math.min(180, Math.max(1, Math.round(menit)));
-    durasi = menitBaru * 60;
-    simpan.tulis('dasbor.durasi', menitBaru);
-    inputDurasi.value = menitBaru;
-  }
-  inputDurasi.value = Math.round(durasi / 60);
-  inputDurasi.addEventListener('change', () => {
-    if (inputDurasi.value === '') return;
-    aturDurasi(Number(inputDurasi.value) || 20);
-    hentikanTimer();
-    sisa = durasi;
-    gambarTimer('Ready to focus');
-  });
-
   function gambarTimer(status) {
     const teks = nol(Math.floor(sisa / 60)) + ':' + nol(sisa % 60);
     $('#tampilanWaktu').textContent = teks;
-    $('#batangCincin').style.strokeDashoffset = KELILING * (1 - sisa / durasi);
+    $('#batangCincin').style.strokeDashoffset = KELILING * (1 - sisa / DURASI);
     if (status) $('#statusWaktu').textContent = status;
     document.title = pewaktu ? teks + ' · Focus' : 'Daily Dashboard';
   }
@@ -133,7 +117,7 @@
   }
   tombolMulai.addEventListener('click', () => {
     if (pewaktu) return;
-    if (sisa === 0) sisa = durasi;
+    if (sisa === 0) sisa = DURASI;
     selesaiPada = Date.now() + sisa * 1000;
     pewaktu = setInterval(detak, 250);
     tombolMulai.disabled = true;
@@ -148,8 +132,7 @@
   });
   tombolUlang.addEventListener('click', () => {
     hentikanTimer();
-    aturDurasi(20);
-    sisa = durasi;
+    sisa = DURASI;
     gambarTimer('Ready to focus');
   });
   gambarTimer();
@@ -177,29 +160,29 @@
     tugasTerurut().forEach((t) => {
       const li = buat('li', { className: t.selesai ? 'selesai' : '' });
       const centang = buat('button', { className: 'centang', type: 'button' });
-      centang.setAttribute('aria-label', (t.selesai ? 'Tandai belum selesai: ' : 'Tandai selesai: ') + t.teks);
+      centang.setAttribute('aria-label', (t.selesai ? 'Mark as not done: ' : 'Mark as done: ') + t.teks);
       centang.setAttribute('aria-pressed', String(t.selesai));
       centang.addEventListener('click', () => { t.selesai = !t.selesai; simpanTugas(); gambarTugas(); });
 
       const teks = buat('span', { className: 'teks-tugas', textContent: t.teks });
-      const ubah = buat('button', { className: 'tombol-kecil', type: 'button', textContent: 'Ubah' });
+      const ubah = buat('button', { className: 'tombol-kecil', type: 'button', textContent: 'Edit' });
       ubah.addEventListener('click', () => mulaiUbah(li, t, teks, ubah));
-      const hapus = buat('button', { className: 'tombol-kecil hapus', type: 'button', textContent: 'Hapus' });
-      hapus.setAttribute('aria-label', 'Hapus tugas: ' + t.teks);
+      const hapus = buat('button', { className: 'tombol-kecil hapus', type: 'button', textContent: 'Delete' });
+      hapus.setAttribute('aria-label', 'Delete task: ' + t.teks);
       hapus.addEventListener('click', () => { tugas = tugas.filter((x) => x.id !== t.id); simpanTugas(); gambarTugas(); });
 
       li.append(centang, teks, ubah, hapus);
       daftarTugas.append(li);
     });
-    isiAngka($('#jumlahTugas'), tugas.filter((t) => !t.selesai).length + ' tugas');
+    isiAngka($('#jumlahTugas'), tugas.filter((t) => !t.selesai).length + ' left');
     $('#tugasKosong').hidden = tugas.length > 0;
   }
 
   function mulaiUbah(li, tugasIni, elTeks, tombolUbah) {
     const isian = buat('input', { type: 'text', className: 'input-ubah', value: tugasIni.teks, maxLength: 120 });
-    isian.setAttribute('aria-label', 'Ubah tugas');
+    isian.setAttribute('aria-label', 'Edit task');
     li.replaceChild(isian, elTeks);
-    tombolUbah.textContent = 'Simpan';
+    tombolUbah.textContent = 'Save';
     isian.focus();
     isian.select();
     let tuntas = false;

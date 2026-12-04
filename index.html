@@ -55,7 +55,7 @@
   <nav class="navatas" aria-label="Main navigation">
     <a class="beranda" href="#atas">Home</a>
     <ul class="daftar-nav">
-      <li><a href="#tugas">Daftar tugas</a></li>
+      <li><a href="#tugas">Task list</a></li>
       <li><a href="#timer">Focus timer</a></li>
       <li><a href="#tautan">Quick links</a></li>
     </ul>
@@ -70,34 +70,30 @@
     <!-- MAIN CONTENT -->
     <article id="tugas" class="panel tugas">
       <header class="kepala-panel">
-        <h2>Daftar tugas</h2>
-        <span id="jumlahTugas" class="lencana"><span class="angka">0</span> tugas</span>
+        <h2>Task list</h2>
+        <span id="jumlahTugas" class="lencana"><span class="angka">0</span> left</span>
       </header>
       <form id="formTugas" class="baris-tambah" autocomplete="off">
-        <input id="inputTugas" type="text" placeholder="Apa yang perlu dikerjakan hari ini?" maxlength="120" aria-label="Tugas baru" required>
-        <button class="tombol utama" type="submit">Tambah tugas</button>
+        <input id="inputTugas" type="text" placeholder="What needs to get done today?" maxlength="120" aria-label="New task" required>
+        <button class="tombol utama" type="submit">Add task</button>
       </form>
       <p class="baris-urut">
-        <label for="pilihUrutan">Urutkan</label>
+        <label for="pilihUrutan">Sort by</label>
         <select id="pilihUrutan">
-          <option value="baru">Terbaru</option>
-          <option value="lama">Terlama</option>
-          <option value="abjad">A ke Z</option>
-          <option value="belum">Belum selesai</option>
+          <option value="baru">Newest first</option>
+          <option value="lama">Oldest first</option>
+          <option value="abjad">A to Z</option>
+          <option value="belum">Unfinished first</option>
         </select>
       </p>
       <ul id="daftarTugas" class="daftar-tugas"></ul>
-      <p id="tugasKosong" class="kosong" hidden>Belum ada tugas. Tulis tugas pertamamu di kolom di atas.</p>
+      <p id="tugasKosong" class="kosong" hidden>No tasks yet. Write your first one in the field above.</p>
     </article>
 
     <!-- SIDEBAR -->
     <aside class="samping" aria-label="Timer and quick links">
       <section id="timer" class="panel timer">
         <h2>Focus timer</h2>
-        <p class="baris-durasi">
-          <label for="inputDurasi">Duration (minutes)</label>
-          <input id="inputDurasi" type="number" min="1" max="180" step="1" value="20" aria-label="Duration in minutes">
-        </p>
         <figure class="kotak-cincin">
           <svg class="cincin" viewBox="0 0 120 120" aria-hidden="true">
             <defs>
@@ -115,7 +111,7 @@
         </figure>
         <p class="baris-tombol">
           <button id="tombolMulai" class="tombol utama" type="button">Start</button>
-          <button id="tombolJeda" class="tombol" type="button" disabled>Pause</button>
+          <button id="tombolJeda" class="tombol" type="button" disabled>Stop</button>
           <button id="tombolUlang" class="tombol" type="button">Reset</button>
         </p>
       </section>

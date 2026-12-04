@@ -1,14 +1,51 @@
 /* Daily Dashboard.
-   Light mode : Midnight Navy, Violet, Magenta and Sunset Orange.
-   Dark mode  : Black, Graphite and Silver glass. */
+   Light mode : Gold and yellow background, white panels, black text.
+   Dark mode  : Midnight Navy, Violet, Magenta and Sunset Orange. */
 
 /* ---------- Fonts ---------- */
 @font-face { font-family: "Kids Magazine"; src: url("asset/Kids Magazine.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Montserrat Italic"; font-style: italic; font-weight: 100 900; src: url("asset/montserrat.italic.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Montserrat"; font-style: italic; font-weight: 100 900; src: url("asset/montserrat.italic.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "Montserrat ExtraBold"; font-style: normal; font-weight: 800; src: url("asset/montserrat.extrabold.ttf") format("truetype"); font-display: swap; }
 
-/* ---------- Tokens: light mode (violet and sunset) ---------- */
+/* ---------- Tokens: light mode (white, gold, yellow) ---------- */
 :root {
+  --dasar: #FFD35C;
+  --latar:
+    radial-gradient(ellipse 60% 45% at 5% 100%, rgba(230, 126, 0, .45), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 95% 4%, rgba(255, 250, 200, .85), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 92% 96%, rgba(255, 193, 7, .55), transparent 70%),
+    linear-gradient(160deg, #FFE9A3 0%, #FFD35C 45%, #F5B21E 100%);
+  --sampul:
+    radial-gradient(ellipse 55% 90% at 100% 100%, rgba(255, 140, 0, .35), transparent 65%),
+    radial-gradient(ellipse 50% 80% at 0% 0%, rgba(255, 255, 255, .6), transparent 70%),
+    linear-gradient(135deg, #FFF3B0 0%, #FFDD55 50%, #F9B91F 100%);
+  --kaca: rgba(255, 255, 255, .88);
+  --kaca-kuat: rgba(255, 255, 255, .95);
+  --garis: #E3B93C;
+  --sorot: rgba(255, 255, 255, .95);
+  --isian: #FFFFFF;
+  --opsi: #FFFFFF;
+  --tinta: #111111;
+  --lembut: #2B2310;
+  --redup: #6B5A2A;
+  --aksen: #A66F00;
+  --aksen-lembut: rgba(240, 180, 30, .30);
+  --tombol: linear-gradient(135deg, #17130A, #3D2F0A);
+  --tombol-teks: #FFD84D;
+  --bahaya: #B91C1C;
+  --cincin-a: #B8860B; --cincin-b: #E0A800; --cincin-c: #FFC107;
+  --bulan-a: #FFFFFF; --bulan-b: #FFF0B8;
+  --sinar: #E65100;
+  --mat-a: #FF9800; --mat-b: #F4511E; --mat-c: #BF360C;
+  --f-angka: "Kids Magazine", "Montserrat", system-ui, sans-serif;
+  --f-teks: "Montserrat", "Segoe UI", system-ui, sans-serif;
+  --f-tombol: "Montserrat ExtraBold", "Montserrat", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+/* ---------- Tokens: dark mode (midnight violet and sunset) ---------- */
+[data-tema="gelap"] {
+  --dasar: #0B0A1F;
   --latar:
     radial-gradient(ellipse 60% 40% at 8% 100%, rgba(255, 135, 63, .55), transparent 70%),
     radial-gradient(ellipse 55% 40% at 42% 108%, rgba(195, 76, 203, .5), transparent 70%),
@@ -35,51 +72,33 @@
   --bahaya: #FFB347;
   --cincin-a: #7B3FE4; --cincin-b: #C34CCB; --cincin-c: #FF9B35;
   --bulan-a: #F5F1FF; --bulan-b: #A47AE8;
-  --f-angka: "Kids Magazine", "Montserrat", system-ui, sans-serif;
-  --f-teks: "Montserrat", "Segoe UI", system-ui, sans-serif;
-  --f-tombol: "Montserrat ExtraBold", "Montserrat", "Segoe UI", system-ui, sans-serif;
+  --sinar: #FFB347;
+  --mat-a: #FFB347; --mat-b: #FF873F; --mat-c: #E26743;
   color-scheme: dark;
-}
-
-/* ---------- Tokens: dark mode (black and silver glass) ---------- */
-[data-tema="gelap"] {
-  --latar:
-    radial-gradient(ellipse 60% 55% at 12% 105%, rgba(255, 255, 255, .22), transparent 70%),
-    radial-gradient(ellipse 50% 50% at 95% 70%, rgba(255, 255, 255, .16), transparent 70%),
-    linear-gradient(165deg, #000000 0%, #0A0A0A 40%, #1A1A1A 100%);
-  --sampul:
-    radial-gradient(ellipse 55% 110% at 95% 100%, rgba(255, 255, 255, .45), transparent 65%),
-    radial-gradient(ellipse 45% 70% at 60% -10%, rgba(255, 255, 255, .14), transparent 70%),
-    linear-gradient(135deg, #0A0A0A, #1A1A1A 70%, #2A2A2A);
-  --kaca: #FFFFFF1A;
-  --kaca-kuat: #FFFFFF26;
-  --garis: #FFFFFF40;
-  --sorot: #FFFFFF80;
-  --isian: #00000080;
-  --opsi: #1A1A1A;
-  --tinta: #FFFFFF;
-  --lembut: #E6E6E6;
-  --redup: #B0B0B0;
-  --aksen: #D9D9D9;
-  --aksen-lembut: #FFFFFF26;
-  --tombol: linear-gradient(180deg, #E6E6E6, #B0B0B0);
-  --tombol-teks: #0A0A0A;
-  --bahaya: #D9D9D9;
-  --cincin-a: #FFFFFF; --cincin-b: #808080; --cincin-c: #D9D9D9;
-  --bulan-a: #FFFFFF; --bulan-b: #B0B0B0;
 }
 
 /* ---------- Base ---------- */
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; background: #0B0A1F; }
+html { scroll-behavior: smooth; background: var(--dasar); min-height: 100%; }
+
+/* Background fills the whole screen, not just the centered content column */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--latar);
+  pointer-events: none;
+}
 body {
   font-family: var(--f-teks);
   font-style: italic;
-  background: var(--latar) fixed;
+  background: transparent;
   color: var(--tinta);
   line-height: 1.55;
   min-height: 100vh;
+  min-height: 100dvh;
   max-width: 1120px;
   margin: 0 auto;
   padding: 24px 24px 40px;
@@ -124,7 +143,7 @@ ul { list-style: none; padding: 0; }
   display: flex; align-items: flex-start; gap: .12em;
 }
 .detik { font-size: .2em; color: var(--lembut); margin-top: .6em; opacity: .85; }
-.tanggal { position: relative; z-index: 1; font-size: 1rem; color: var(--lembut); margin-top: 6px; }
+.tanggal { position: relative; z-index: 1; font-size: 1rem; color: var(--lembut); margin-top: 20px; }
 
 .langit { position: absolute; right: clamp(8px, 4vw, 48px); top: 50%; translate: 0 -50%; width: clamp(70px, 14vw, 150px); height: auto; pointer-events: none; }
 .sampul[data-fase="siang"] .bulan, .sampul[data-fase="malam"] .matahari { display: none; }
@@ -132,6 +151,11 @@ ul { list-style: none; padding: 0; }
 .bintang { fill: var(--lembut); }
 .bulan-a { stop-color: var(--bulan-a); }
 .bulan-b { stop-color: var(--bulan-b); }
+/* Sun colors follow the theme (gold in light mode, orange in dark mode) */
+.matahari g { stroke: var(--sinar); }
+#gMatahari stop:nth-child(1) { stop-color: var(--mat-a); }
+#gMatahari stop:nth-child(2) { stop-color: var(--mat-b); }
+#gMatahari stop:nth-child(3) { stop-color: var(--mat-c); }
 
 .tombol-teks { border: none; background: none; cursor: pointer; color: var(--lembut); font-family: var(--f-teks); font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
 .tombol-teks:hover { color: var(--tinta); }
@@ -144,7 +168,7 @@ ul { list-style: none; padding: 0; }
 .navatas a, .kembali { color: var(--lembut); text-decoration: none; display: block; padding: 8px 18px; border-radius: 999px; font-size: .92rem; transition: background .2s, color .2s; }
 .navatas a:hover, .kembali:hover { background: var(--aksen-lembut); color: var(--tinta); }
 .navatas .beranda { background: var(--tombol); color: var(--tombol-teks); font-family: var(--f-tombol); font-style: normal; font-weight: 800; }
-.navatas .beranda:hover { background: var(--tombol); color: var(--tombol-teks); filter: brightness(1.12); }
+.navatas .beranda:hover { background: var(--tombol); color: var(--tombol-teks); filter: brightness(1.3); }
 .tombol-tema {
   margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
   padding: 8px 16px; border-radius: 999px; cursor: pointer;
@@ -173,7 +197,7 @@ ul { list-style: none; padding: 0; }
 .tombol:active:not(:disabled) { transform: scale(.97); }
 .tombol:disabled { opacity: .4; cursor: not-allowed; }
 .tombol.utama { background: var(--tombol); color: var(--tombol-teks); border-color: transparent; }
-.tombol.utama:hover:not(:disabled) { background: var(--tombol); filter: brightness(1.12); }
+.tombol.utama:hover:not(:disabled) { background: var(--tombol); filter: brightness(1.3); }
 input[type="text"] {
   width: 100%; padding: 11px 16px; border-radius: 14px;
   border: 1px solid var(--garis); background: var(--isian);
@@ -206,13 +230,6 @@ input[type="text"]::placeholder { color: var(--redup); }
 /* ---------- Timer ---------- */
 .timer { text-align: center; }
 .timer h2 { text-align: left; }
-.baris-durasi { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 4px; color: var(--redup); font-size: .9rem; }
-.baris-durasi input[type="number"] {
-  width: 76px; padding: 6px 10px; border-radius: 999px;
-  border: 1px solid var(--garis); background: var(--isian);
-  font: inherit; color: inherit; text-align: center;
-}
-.baris-durasi input[type="number"]:focus { border-color: var(--aksen); outline: none; }
 .kotak-cincin { position: relative; width: 220px; height: 220px; margin: 18px auto 22px; }
 .cincin { width: 100%; height: 100%; transform: rotate(-90deg); }
 .cincin-jalur, .cincin-batang { fill: none; }
